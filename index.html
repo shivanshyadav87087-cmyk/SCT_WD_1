@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SprintKicks — Shoes Landing Page</title>
+  <meta name="description" content="Modern responsive landing page for a shoe brand / internship project." />
+
+  <style>
+    :root {
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #9aa4b2;
+      --accent: #ff6b35;
+      --glass: rgba(255, 255, 255, 0.06);
+      --max-width: 1100px;
+      --radius: 14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    /* Reset & helper */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      background: linear-gradient(180deg, #071025 0%, #071827 60%);
+      color: #e6eef6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.45;
+      padding: 32px 20px;
+      display: flex;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width)
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #ffb88c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #111
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      align-items: center
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600
+    }
+
+    .cta {
+      background: linear-gradient(90deg, var(--accent), #ffa36b);
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: #071021;
+      font-weight: 700;
+      text-decoration: none
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 36px
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+      padding: 28px;
+      border-radius: var(--radius);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6)
+    }
+
+    h1 {
+      font-size: 34px;
+      margin-bottom: 10px
+    }
+
+    p.lead {
+      color: var(--muted);
+      margin-bottom: 18px
+    }
+
+    .hero-figure {
+      position: relative;
+      height: 360px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0b1a2a 0%, #0c1220 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.05);
+      transition: transform .8s ease
+    }
+
+    .hero-figure:hover img {
+      transform: scale(1.12)
+    }
+
+    /* Features */
+    .features {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px
+    }
+
+    .feature {
+      flex: 1;
+      background: var(--glass);
+      padding: 10px;
+      border-radius: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      text-align: center
+    }
+
+    /* Products grid */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 36px
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+      padding: 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.03)
+    }
+
+    .shoe-thumb {
+      height: 220px;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(90deg, #0b1225, #071827)
+    }
+
+    .shoe-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease
+    }
+
+    .card:hover .shoe-thumb img {
+      transform: scale(1.06) rotate(-2deg)
+    }
+
+    .card h3 {
+      margin: 12px 0 6px
+    }
+
+    .price {
+      font-weight: 800;
+      color: var(--accent)
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 6px 8px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    /* Footer */
+    footer {
+      color: var(--muted);
+      text-align: center;
+      padding: 26px 0
+    }
+
+    /* Mobile */
+    @media (max-width:980px) {
+      .hero {
+        grid-template-columns: 1fr
+      }
+
+      .products {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px
+      }
+
+      nav {
+        flex-wrap: wrap
+      }
+    }
+
+    @media (max-width:560px) {
+      .products {
+        grid-template-columns: 1fr
+      }
+
+      .hero-figure {
+        height: 260px
+      }
+
+      h1 {
+        font-size: 26px
+      }
+    }
+
+    /* Small animation accent */
+    .pulse {
+      animation: pulse 2.4s infinite
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.03)
+      }
+
+      100% {
+        transform: scale(1)
+      }
+    }
+
+    /* Utility */
+    .row {
+      display: flex;
+      gap: 12px;
+      align-items: center
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .center {
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SK</div>
+        <div>
+          <div style="font-weight:800">SprintKicks</div>
+          <div class="muted" style="font-size:13px">Premium shoes — internship project</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#buy">Shop</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Lightweight performance. Bold style.</h1>
+        <p class="lead">Explore our curated collection of running and lifestyle shoes built with breathable materials
+          and responsive cushioning. Designed to stand out on the track and the street.</p>
+
+        <div class="features" aria-hidden="true">
+          <div class="feature">Ultra-light</div>
+          <div class="feature">Eco knit</div>
+          <div class="feature">Energy return</div>
+        </div>
+
+        <div style="margin-top:20px;display:flex;gap:12px;align-items:center">
+          <a class="cta" href="#products">View collection</a>
+          <button id="playBtn"
+            style="background:none;border:1px solid rgba(255,255,255,0.06);padding:10px 12px;border-radius:10px;color:var(--muted);font-weight:700">Try
+            AR demo</button>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:13px">Free shipping over ₹1,499 • 30-day returns</div>
+      </div>
+
+      <aside>
+        <div class="hero-figure" role="img" aria-label="Model wearing sprintkicks shoes">
+          <!-- Placeholder image: replace src with your own images or CDN links -->
+          <img
+            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder"
+            alt="sneaker hero" />
+        </div>
+      </aside>
+    </section>
+
+    <section id="products">
+      <h2 style="margin-bottom:14px">Featured shoes</h2>
+      <div class="products" aria-live="polite">
+
+        <!-- Product 1 -->
+        <article class="card">
+          <div class="shoe-thumb">
+            <img
+              src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/379139/01/sv01/fnd/IND/fmt/png/ForeverRun-NITRO%E2%84%A2-Knit-Men's-Running-Shoes=placeholder"
+              alt="black running shoe" />
+          </div>
+          <h3>Vector Runner</h3>
+          <div class="row">
+            <div class="price">₹3,499</div>
+            <div class="muted" style="margin-left:auto;font-weight:700">⭐⭐⭐⭐☆</div>
+          </div>
+          <div class="tags">
+            <div class="tag">Lightweight</div>
+            <div class="tag">Road</div>
+          </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="card">
+          <div class="shoe-thumb">
+            <img src="https://m.media-amazon.com/images/I/71fUjo+TRaL._AC_UY1000_.jpg" alt="white lifestyle shoe" />
+          </div>
+          <h3>Metro Classic</h3>
+          <div class="row">
+            <div class="price">₹2,799</div>
+            <div class="muted" style="margin-left:auto;font-weight:700">⭐⭐⭐⭐☆</div>
+          </div>
+          <div class="tags">
+            <div class="tag">Casual</div>
+            <div class="tag">Everyday</div>
+          </div>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="card">
+          <div class="shoe-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder"
+              alt="red trail shoe" />
+          </div>
+          <h3>Trailfire</h3>
+          <div class="row">
+            <div class="price">₹4,199</div>
+            <div class="muted" style="margin-left:auto;font-weight:700">⭐⭐⭐⭐⭐</div>
+          </div>
+          <div class="tags">
+            <div class="tag">Trail</div>
+            <div class="tag">Grip</div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="about" style="margin-bottom:28px">
+      <div class="hero-card">
+        <h2>About SprintKicks</h2>
+        <p class="muted">SprintKicks is a design-first shoe collection focused on performance and comfort. This sample
+          landing page demonstrates responsive layout, subtle animations, and accessible markup suitable for a portfolio
+          or internship project.</p>
+
+        <div style="margin-top:14px;display:flex;gap:14px;flex-wrap:wrap">
+          <div style="padding:12px;background:rgba(255,255,255,0.02);border-radius:10px">Breathable mesh</div>
+          <div style="padding:12px;background:rgba(255,255,255,0.02);border-radius:10px">Recycled materials</div>
+          <div style="padding:12px;background:rgba(255,255,255,0.02);border-radius:10px">Responsive foam</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="hero-card">
+        <h3>Contact & Subscribe</h3>
+        <p class="muted">Get early access and 10% off your first order.</p>
+        <form onsubmit="event.preventDefault();subscribe();"
+          style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <input id="email" type="email" placeholder="your email" required
+            style="flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" />
+          <button class="cta" id="subscribeBtn">Subscribe</button>
+        </form>
+        <div id="subMsg" style="margin-top:12px;color:var(--muted)"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="muted">© <span id="year"></span> SprintKicks · Built for Skill Craft internship</div>
+    </footer>
+  </main>
+
+  <script>
+    // Small JS for interactivity (keeps page accessible and lightweight)
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function subscribe() {
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('subMsg');
+      if (!email) { msg.textContent = 'Enter a valid email.'; return }
+      // Simulate success (replace with API call in real project)
+      msg.textContent = 'Thanks — check your inbox for a confirmation.';
+      document.getElementById('subscribeBtn').textContent = 'Subscribed';
+      document.getElementById('subscribeBtn').disabled = true;
+    }
+
+    // Small playful button action
+    document.getElementById('playBtn').addEventListener('click', () => {
+      alert('AR demo unavailable in this static demo. Replace with WebAR/Model viewer for interactive experience.');
+    });
+  </script>
+</body>
+
+</html>
